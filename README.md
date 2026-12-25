@@ -91,3 +91,7 @@ Also, to see how the compiled version of the program looks, you can use the scri
 ```shell
 npm run preview
 ```
+
+## Additional dependencies
+
+- `@fontsource-variable/inter` bundles the Inter typeface used in Figma so the browser can load all required weights without contacting a third-party font service.
