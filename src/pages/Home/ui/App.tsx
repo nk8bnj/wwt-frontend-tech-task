@@ -1,10 +1,30 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { useFiltersStore } from '@/features/filters/model/filtersStore'
+import { FiltersModal } from '@/features/filters/ui/FiltersModal'
+import { Button } from '@/shared/ui/Button'
+
 export const App = () => {
+	const { t } = useTranslation('filter')
+	const [open, setOpen] = useState(false)
+	const filters = useFiltersStore(state => state.filters)
+
 	return (
-		<section className="w-full h-dvh flex items-center justify-center">
-			{/* eslint-disable-next-line i18next/no-literal-string */}
-			<h1 className="text-6xl text-gray-600 mb-12">
-				WinWinTravel frontend test task
-			</h1>
-		</section>
+		<main className="mx-auto max-w-4xl px-5 py-12 text-ink">
+			<div className="flex flex-wrap items-center justify-between gap-4">
+				<h1 className="text-2xl font-medium">{t('selected')}</h1>
+				<Button
+					aria-haspopup="dialog"
+					onClick={() => setOpen(true)}
+				>
+					{t('open')}
+				</Button>
+			</div>
+			<pre className="mt-6 overflow-auto rounded-2xl bg-gray-50 p-5 text-sm">
+				{JSON.stringify(filters, null, 2)}
+			</pre>
+			{open && <FiltersModal onClose={() => setOpen(false)} />}
+		</main>
 	)
 }

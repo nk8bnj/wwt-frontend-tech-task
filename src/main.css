@@ -1,2 +1,13 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+
+@theme {
+	--font-sans: 'Inter Variable', sans-serif;
+	--color-ink: #31393c;
+	--color-accent: #ff5f00;
+}
+
+html:has(dialog:modal) {
+	overflow: hidden;
+}
