@@ -1,5 +1,17 @@
 # WinWinTravel
 
+## Review the implementation
+
+Run `pnpm install --frozen-lockfile` and `pnpm dev`, then open http://localhost:3000.
+The project pins pnpm 10.31.0. Run `pnpm exec vitest run` for the automated tests.
+
+1. Open **Filters**, select options in several groups and click **Apply**.
+2. Choose **Apply new filter**. The homepage shows the confirmed selection as JSON.
+3. Reopen the form, change a selection and click **Apply**. Choose **Use old filter** or press Escape to return to the draft. Close the form to discard it.
+4. To clear the saved selection, use **Reset all settings**, then apply and confirm.
+
+The form renders the groups supplied by `src/shared/temp/filterData.json`. React Query caches the available options. Zustand holds the confirmed selection in memory until the page reloads. Empty groups are omitted from the output.
+
 ## Task
 
 ### What needs to be done

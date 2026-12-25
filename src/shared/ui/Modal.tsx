@@ -29,6 +29,7 @@ export const Modal = ({ title, closeLabel, onClose, children }: ModalProps) => {
 			aria-labelledby={titleId}
 			onCancel={event => {
 				event.preventDefault()
+				event.stopPropagation()
 				onClose()
 			}}
 			className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-7xl rounded-2xl bg-white p-4 text-ink shadow-[0_2px_6px_#00000024] backdrop:bg-black/40 sm:p-8 lg:w-[calc(100%-10rem)]"
