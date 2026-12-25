@@ -1,1 +1,15 @@
-{}
+{
+	"title": "Filter",
+	"open": "Filters",
+	"selected": "Selected filters",
+	"close": "Close",
+	"apply": "Apply",
+	"reset": "Reset all settings",
+	"confirmTitle": "Do you want to apply new filter",
+	"cancel": "Use old filter",
+	"confirm": "Apply new filter",
+	"loading": "Loading filters…",
+	"error": "Could not load filters.",
+	"retry": "Try again",
+	"empty": "No filters available."
+}

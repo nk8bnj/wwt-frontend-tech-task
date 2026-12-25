@@ -16,7 +16,11 @@ export const Modal = ({ title, closeLabel, onClose, children }: ModalProps) => {
 	useLayoutEffect(() => {
 		const dialog = ref.current!
 		dialog.showModal()
-		return () => dialog.close()
+		return () => {
+			// Close the inner confirmation first so focus returns to the page trigger.
+			dialog.querySelector<HTMLDialogElement>('dialog[open]')?.close()
+			dialog.close()
+		}
 	}, [])
 
 	return (
